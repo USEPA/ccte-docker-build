@@ -34,6 +34,13 @@ inputs:
   env_secrets:
     description: 'Secret environment variables (in key=value format, separated by commas)'
     required: false
+  build_secrets:
+    description: 'BuildKit secrets, one id=value entry per line'
+    required: false
+  no-cache:
+    description: 'Disable Docker build cache'
+    required: false
+    default: 'false' 
     
 permissions:
   contents: read
@@ -121,6 +128,7 @@ runs:
         tags: ${{ steps.meta.outputs.tags }}
         labels: ${{ steps.meta.outputs.labels }}
         build-args: ${{ inputs.build_args }}
+        secrets: ${{ inputs.build_secrets }}
         no-cache: ${{ inputs.no-cache == 'true'}}
 
 
